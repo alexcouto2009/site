@@ -615,3 +615,52 @@ footer {
     padding: 15px 16px;
   }
 }
+
+/* Apoios por época */
+.season-sponsors {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.sponsors-label {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8a681f;
+  margin-bottom: 12px;
+}
+
+.sponsors-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sponsor-logo {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  height: 78px;
+  min-width: 110px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(7, 17, 31, 0.06);
+  transition: 0.3s ease;
+}
+
+.sponsor-logo:hover {
+  transform: translateY(-3px);
+}
+
+.sponsor-logo img {
+  max-height: 56px;
+  max-width: 150px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}

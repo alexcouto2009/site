@@ -6,6 +6,24 @@
 
   <title>Calendário | Alexandre Couto</title>
   <meta name="description" content="Calendário competitivo de Alexandre Couto: provas, estágios, eventos e momentos importantes do percurso desportivo.">
+  <link rel="canonical" href="https://alexcouto2009.github.io/site/calendario.html">
+  <meta name="theme-color" content="#07111f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alexandre Couto">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:title" content="Calendário | Alexandre Couto">
+  <meta property="og:description" content="Calendário competitivo de Alexandre Couto: provas, estágios, eventos e momentos importantes do percurso desportivo.">
+  <meta property="og:url" content="https://alexcouto2009.github.io/site/calendario.html">
+  <meta property="og:image" content="https://alexcouto2009.github.io/site/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calendário | Alexandre Couto">
+  <meta name="twitter:description" content="Calendário competitivo de Alexandre Couto: provas, estágios, eventos e momentos importantes do percurso desportivo.">
+  <meta name="twitter:image" content="https://alexcouto2009.github.io/site/og-image.jpg">
+
 
   <link rel="stylesheet" href="calendario2.css">
 </head>
@@ -108,33 +126,7 @@
             Consulta aqui as provas e momentos importantes do calendário competitivo.
           </p>
 
-          <div class="event-list">
-
-            <button class="event-summary" data-event-key="2026-05-07">
-              <span>7–9 maio 2026</span>
-              <strong>IDM 2026 Berlin — Estágio</strong>
-              <small>Berlim · Estágio internacional</small>
-            </button>
-
-            <button class="event-summary" data-event-key="2026-05-10">
-              <span>10–12 maio 2026</span>
-              <strong>IDM 2026 Berlin</strong>
-              <small>Berlim · Prova internacional</small>
-            </button>
-
-            <button class="event-summary" data-event-key="2026-05-16">
-              <span>16–17 maio 2026</span>
-              <strong>IV Troféu Baptista Pereira</strong>
-              <small>Vila Franca de Xira</small>
-            </button>
-
-            <button class="event-summary" data-event-key="2026-06-20">
-              <span>20–21 junho 2026</span>
-              <strong>Campeonato Nacional de Verão</strong>
-              <small>Rio Maior</small>
-            </button>
-
-          </div>
+          <div class="event-list" id="eventList"></div>
         </aside>
 
       </div>
@@ -151,7 +143,7 @@
       </p>
 
       <div class="cta-actions">
-        <a href="palmares2.html" class="btn-primary">Ver palmarés</a>
+        <a href="palmares.html" class="btn-primary">Ver palmarés</a>
         <a href="media.html" class="btn-glass-dark">Ver media</a>
       </div>
     </div>
@@ -167,7 +159,7 @@
     <button class="modal-close" id="closeModal" aria-label="Fechar">&times;</button>
 
     <div class="modal-media">
-      <img id="modalImage" src="" alt="Imagem do evento">
+      <img loading="lazy" decoding="async" id="modalImage" src="" alt="Imagem do evento">
     </div>
 
     <div class="modal-body">
@@ -191,111 +183,109 @@
 </footer>
 
 <script>
+  /* =====================================================================
+     COMO ADICIONAR UM EVENTO
+     Copia um bloco { ... } da lista "eventList", cola no fim (com vírgula
+     entre blocos) e altera os dados. Uma prova com vários dias precisa de
+     um só bloco: start = primeiro dia, end = último dia (formato AAAA-MM-DD).
+     O calendário abre sempre no mês atual e "Próximos eventos" só mostra
+     eventos que ainda não terminaram.
+     ===================================================================== */
+
   const monthNames = [
     'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
     'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'
   ];
 
-  const events = {
-    '2026-05-07': {
+  const eventList = [
+    {
+      start: '2026-05-07', end: '2026-05-09',
       title: 'IDM 2026 Berlin - Estágio',
       tag: 'Estágio',
       image: 'berlim2.webp',
       dateText: '7, 8 e 9 de maio de 2026',
+      summaryDate: '7–9 maio 2026',
+      place: 'Berlim · Estágio internacional',
       locationText: 'Berlim - Schwimm- und Sprunghalle im Europasportpark',
       map: 'https://maps.app.goo.gl/iLriv9XLCkPUHeuJ8',
       text: 'Estágio integrado na participação internacional no IDM 2026 Berlin.'
     },
-    '2026-05-08': {
-      title: 'IDM 2026 Berlin - Estágio',
-      tag: 'Estágio',
-      image: 'berlim2.webp',
-      dateText: '7, 8 e 9 de maio de 2026',
-      locationText: 'Berlim - Schwimm- und Sprunghalle im Europasportpark',
-      map: 'https://maps.app.goo.gl/iLriv9XLCkPUHeuJ8',
-      text: 'Estágio integrado na participação internacional no IDM 2026 Berlin.'
-    },
-    '2026-05-09': {
-      title: 'IDM 2026 Berlin - Estágio',
-      tag: 'Estágio',
-      image: 'berlim2.webp',
-      dateText: '7, 8 e 9 de maio de 2026',
-      locationText: 'Berlim - Schwimm- und Sprunghalle im Europasportpark',
-      map: 'https://maps.app.goo.gl/iLriv9XLCkPUHeuJ8',
-      text: 'Estágio integrado na participação internacional no IDM 2026 Berlin.'
-    },
-
-    '2026-05-10': {
+    {
+      start: '2026-05-10', end: '2026-05-12',
       title: 'IDM 2026 Berlin',
       tag: 'Internacional',
       image: 'berlim2.webp',
       dateText: '10, 11 e 12 de maio de 2026',
+      summaryDate: '10–12 maio 2026',
+      place: 'Berlim · Prova internacional',
       locationText: 'Berlim - Schwimm- und Sprunghalle im Europasportpark',
       map: 'https://maps.app.goo.gl/iLriv9XLCkPUHeuJ8',
       text: 'Participação no IDM 2026 Berlin, prova internacional.'
     },
-    '2026-05-11': {
-      title: 'IDM 2026 Berlin',
-      tag: 'Internacional',
-      image: 'berlim2.webp',
-      dateText: '10, 11 e 12 de maio de 2026',
-      locationText: 'Berlim - Schwimm- und Sprunghalle im Europasportpark',
-      map: 'https://maps.app.goo.gl/iLriv9XLCkPUHeuJ8',
-      text: 'Participação no IDM 2026 Berlin, prova internacional.'
-    },
-    '2026-05-12': {
-      title: 'IDM 2026 Berlin',
-      tag: 'Internacional',
-      image: 'berlim2.webp',
-      dateText: '10, 11 e 12 de maio de 2026',
-      locationText: 'Berlim - Schwimm- und Sprunghalle im Europasportpark',
-      map: 'https://maps.app.goo.gl/iLriv9XLCkPUHeuJ8',
-      text: 'Participação no IDM 2026 Berlin, prova internacional.'
-    },
-
-    '2026-05-16': {
+    {
+      start: '2026-05-16', end: '2026-05-17',
       title: 'IV Troféu Baptista Pereira',
       tag: 'Competição',
       image: 'baptista.jpg',
       dateText: '16 e 17 de maio de 2026',
+      summaryDate: '16–17 maio 2026',
+      place: 'Vila Franca de Xira',
       locationText: 'Vila Franca de Xira',
       map: 'https://maps.app.goo.gl/mXna3tjFrgi4T7qZ7',
       text: 'IV Troféu Baptista Pereira, competição nacional em Vila Franca de Xira.'
     },
-    '2026-05-17': {
-      title: 'IV Troféu Baptista Pereira',
-      tag: 'Competição',
-      image: 'baptista.jpg',
-      dateText: '16 e 17 de maio de 2026',
-      locationText: 'Vila Franca de Xira',
-      map: 'https://maps.app.goo.gl/mXna3tjFrgi4T7qZ7',
-      text: 'IV Troféu Baptista Pereira, competição nacional em Vila Franca de Xira.'
-    },
-
-    '2026-06-20': {
+    {
+      start: '2026-06-20', end: '2026-06-21',
       title: 'Campeonato Nacional de Verão',
       tag: 'Nacional',
       image: 'riomaior.JPG',
       dateText: '20 a 21 de junho de 2026',
-      locationText: 'Complexo Olímpico de Piscinas de Rio Maior',
-      map: 'https://www.google.com/maps/search/Complexo+Ol%C3%ADmpico+de+Piscinas',
-      text: 'Campeonato Nacional de Verão, uma das competições principais do período competitivo.'
-    },
-    '2026-06-21': {
-      title: 'Campeonato Nacional de Verão',
-      tag: 'Nacional',
-      image: 'riomaior.JPG',
-      dateText: '20 a 21 de junho de 2026',
+      summaryDate: '20–21 junho 2026',
+      place: 'Rio Maior',
       locationText: 'Complexo Olímpico de Piscinas de Rio Maior',
       map: 'https://www.google.com/maps/search/Complexo+Ol%C3%ADmpico+de+Piscinas',
       text: 'Campeonato Nacional de Verão, uma das competições principais do período competitivo.'
     }
-  };
+  ];
+
+  /* Objetivos da época 2026/2027 ainda sem data confirmada.
+     Quando souberes a data, apaga a linha daqui e cria o evento acima. */
+  const plannedList = [
+    { title: 'Estágio internacional de preparação', place: 'Tenerife' },
+    { title: 'Competição World Para Swimming', place: 'Data por confirmar' },
+    { title: 'IDM Berlim 2027', place: 'Berlim' },
+    { title: 'Campeonatos nacionais', place: 'Calendário federativo' }
+  ];
+
+  /* ---------- a partir daqui não é preciso mexer ---------- */
+
+  function parseKey(key) {
+    const [y, m, d] = key.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+
+  function pad(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function formatKey(year, month, day) {
+    return `${year}-${pad(month + 1)}-${pad(day)}`;
+  }
+
+  // Um evento com vários dias passa a ocupar todos os dias do intervalo
+  const events = {};
+  eventList.forEach((ev) => {
+    const end = parseKey(ev.end);
+    for (let d = parseKey(ev.start); d <= end; d.setDate(d.getDate() + 1)) {
+      events[formatKey(d.getFullYear(), d.getMonth(), d.getDate())] = ev;
+    }
+  });
 
   const grid = document.getElementById('calendarGrid');
   const monthTitle = document.getElementById('monthTitle');
   const prevMonthBtn = document.getElementById('prevMonth');
   const nextMonthBtn = document.getElementById('nextMonth');
+  const eventListEl = document.getElementById('eventList');
 
   const modal = document.getElementById('eventModal');
   const modalBackdrop = document.getElementById('modalBackdrop');
@@ -308,16 +298,11 @@
   const modalText = document.getElementById('modalText');
   const modalMap = document.getElementById('modalMap');
 
-  let currentDate = new Date(2026, 4, 1);
   const today = new Date();
+  const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
-  function pad(n) {
-    return String(n).padStart(2, '0');
-  }
-
-  function formatKey(year, month, day) {
-    return `${year}-${pad(month + 1)}-${pad(day)}`;
-  }
+  // O calendário abre no mês atual
+  let currentDate = new Date(today.getFullYear(), today.getMonth(), 1);
 
   function openModal(eventData) {
     modalImage.src = eventData.image;
@@ -386,6 +371,37 @@
     }
   }
 
+  // "Próximos eventos": só o que ainda não terminou, por ordem de data
+  function renderUpcoming() {
+    eventListEl.innerHTML = '';
+
+    const upcoming = eventList
+      .filter((ev) => parseKey(ev.end) >= todayStart)
+      .sort((a, b) => parseKey(a.start) - parseKey(b.start));
+
+    upcoming.forEach((ev) => {
+      const btn = document.createElement('button');
+      btn.className = 'event-summary';
+      btn.innerHTML = `<span>${ev.summaryDate}</span><strong>${ev.title.replace(' - ', ' — ')}</strong><small>${ev.place}</small>`;
+      btn.addEventListener('click', () => openModal(ev));
+      eventListEl.appendChild(btn);
+    });
+
+    if (upcoming.length === 0) {
+      const note = document.createElement('p');
+      note.className = 'upcoming-note';
+      note.textContent = 'Os próximos eventos serão anunciados em breve. Já estão definidos os objetivos da época 2026/2027:';
+      eventListEl.appendChild(note);
+    }
+
+    plannedList.forEach((pl) => {
+      const box = document.createElement('div');
+      box.className = 'event-summary planned';
+      box.innerHTML = `<span>2026/2027 · por confirmar</span><strong>${pl.title}</strong><small>${pl.place}</small>`;
+      eventListEl.appendChild(box);
+    });
+  }
+
   prevMonthBtn.addEventListener('click', () => {
     currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
     renderCalendar();
@@ -403,14 +419,8 @@
     if (e.key === 'Escape') closeModal();
   });
 
-  document.querySelectorAll('.event-summary').forEach((button) => {
-    button.addEventListener('click', () => {
-      const key = button.getAttribute('data-event-key');
-      if (events[key]) openModal(events[key]);
-    });
-  });
-
   renderCalendar();
+  renderUpcoming();
 </script>
 
 </body>
