@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Instagram | Alexandre Couto</title>
+  <meta name="description" content="As publicações mais recentes de Alexandre Couto no Instagram (@couto.por): treinos, provas e bastidores da natação adaptada.">
+  <link rel="canonical" href="https://alexcouto2009.github.io/site/instagram.html">
+  <meta name="theme-color" content="#07111f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Alexandre Couto">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:title" content="Instagram | Alexandre Couto">
+  <meta property="og:description" content="As publicações mais recentes de Alexandre Couto no Instagram (@couto.por).">
+  <meta property="og:url" content="https://alexcouto2009.github.io/site/instagram.html">
+  <meta property="og:image" content="https://alexcouto2009.github.io/site/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="calendario2.css">
+  <link rel="stylesheet" href="instagram.css">
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="palmares.html">Palmarés</a></li>
+        <li><a href="equipa.html">Equipa</a></li>
+        <li><a href="galeria.html">Fotos</a></li>
+        <li><a href="calendario.html">Calendário</a></li>
+        <li><a href="parcerias.html">Parcerias</a></li>
+        <li><a href="media.html">Media</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+        <li><a class="active" href="instagram.html">Instagram</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- PERFIL -->
+  <section class="ig-hero">
+    <div class="hero-grid-overlay"></div>
+    <div class="container ig-profile">
+      <a class="ig-avatar" href="https://www.instagram.com/couto.por/" target="_blank" rel="noopener noreferrer">
+        <img src="ig_avatar.jpg" alt="Alexandre Couto" width="160" height="160">
+      </a>
+
+      <div class="ig-info">
+        <p class="kicker">Instagram</p>
+        <h1>@couto.por</h1>
+        <p class="ig-name">Alexandre Couto</p>
+        <p class="ig-bio">
+          Natação adaptada 🇵🇹 · Engenharia Aeroespacial no Técnico.
+          Treinos, provas e bastidores, publicados primeiro no Instagram.
+        </p>
+        <div class="ig-actions">
+          <a class="btn-primary" href="https://www.instagram.com/couto.por/" target="_blank" rel="noopener noreferrer">Seguir no Instagram</a>
+          <a class="btn-glass" href="https://ig.me/m/couto.por" target="_blank" rel="noopener noreferrer">Enviar mensagem</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUBLICAÇÕES -->
+  <section class="ig-section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Publicações</p>
+        <h2>Últimas publicações</h2>
+        <p class="section-subtitle" id="igUpdated">Atualizado automaticamente a partir do Instagram.</p>
+      </div>
+
+      <div class="ig-grid" id="igGrid" aria-live="polite"></div>
+
+      <div class="ig-empty" id="igEmpty" hidden>
+        <p>As publicações aparecem aqui assim que o Instagram estiver ligado ao site.</p>
+        <p>Entretanto, vê tudo diretamente no perfil.</p>
+        <a class="btn-primary" href="https://www.instagram.com/couto.por/" target="_blank" rel="noopener noreferrer">Abrir @couto.por</a>
+      </div>
+
+      <div class="ig-more">
+        <a class="btn-outline" href="https://www.instagram.com/couto.por/" target="_blank" rel="noopener noreferrer">Ver mais no Instagram</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Alexandre Couto. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<script>
+  /* As publicações vêm de instagram.json, que é atualizado automaticamente
+     pela GitHub Action em .github/workflows/instagram.yml (ver README-instagram.md). */
+  const grid = document.getElementById('igGrid');
+  const empty = document.getElementById('igEmpty');
+  const updated = document.getElementById('igUpdated');
+
+  function shortText(text, max) {
+    if (!text) return '';
+    const clean = text.replace(/\s+/g, ' ').trim();
+    return clean.length > max ? clean.slice(0, max - 1) + '…' : clean;
+  }
+
+  function formatDate(iso) {
+    const d = new Date(iso);
+    return isNaN(d) ? '' : d.toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  fetch('instagram.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : { posts: [] }))
+    .catch(() => ({ posts: [] }))
+    .then((data) => {
+      const posts = (data && data.posts) || [];
+      if (!posts.length) {
+        empty.hidden = false;
+        updated.textContent = 'Acompanha o percurso, publicação a publicação.';
+        return;
+      }
+
+      if (data.updated) {
+        updated.textContent = 'Atualizado automaticamente a partir do Instagram · ' + formatDate(data.updated);
+      }
+
+      posts.forEach((p) => {
+        const a = document.createElement('a');
+        a.className = 'ig-post';
+        a.href = p.permalink;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+
+        const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.src = p.image;
+        img.alt = shortText(p.caption, 120) || 'Publicação de @couto.por no Instagram';
+        a.appendChild(img);
+
+        if (p.type === 'VIDEO' || p.type === 'CAROUSEL_ALBUM') {
+          const badge = document.createElement('span');
+          badge.className = 'ig-badge';
+          badge.textContent = p.type === 'VIDEO' ? '▶' : '❐';
+          badge.setAttribute('aria-hidden', 'true');
+          a.appendChild(badge);
+        }
+
+        const overlay = document.createElement('div');
+        overlay.className = 'ig-overlay';
+        overlay.innerHTML = '<p></p><small></small>';
+        overlay.querySelector('p').textContent = shortText(p.caption, 140);
+        overlay.querySelector('small').textContent = formatDate(p.timestamp);
+        a.appendChild(overlay);
+
+        grid.appendChild(a);
+      });
+    });
+</script>
+
+</body>
+</html>
