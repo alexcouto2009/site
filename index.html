@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alexandre Couto | Início</title>
-  <meta name="description" content="Site oficial de Alexandre Couto, atleta de natação adaptada, internacional português e estudante de engenharia aeroespacial.">
+  <title>Alexandre Couto | Natação Adaptada e Engenharia Aeroespacial</title>
+  <meta name="description" content="Site oficial de Alexandre Couto, atleta de natação adaptada, internacional português e estudante de engenharia aeroespacial, rumo a Los Angeles 2028.">
   <link rel="canonical" href="https://alexcouto2009.github.io/site/index.html">
   <meta name="theme-color" content="#07111f">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,20 +12,19 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Alexandre Couto">
   <meta property="og:locale" content="pt_PT">
-  <meta property="og:title" content="Alexandre Couto | Início">
-  <meta property="og:description" content="Site oficial de Alexandre Couto, atleta de natação adaptada, internacional português e estudante de engenharia aeroespacial.">
+  <meta property="og:title" content="Alexandre Couto | Natação Adaptada e Engenharia Aeroespacial">
+  <meta property="og:description" content="Site oficial de Alexandre Couto, atleta de natação adaptada, internacional português e estudante de engenharia aeroespacial, rumo a Los Angeles 2028.">
   <meta property="og:url" content="https://alexcouto2009.github.io/site/index.html">
   <meta property="og:image" content="https://alexcouto2009.github.io/site/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Alexandre Couto | Início">
-  <meta name="twitter:description" content="Site oficial de Alexandre Couto, atleta de natação adaptada, internacional português e estudante de engenharia aeroespacial.">
+  <meta name="twitter:title" content="Alexandre Couto | Natação Adaptada e Engenharia Aeroespacial">
+  <meta name="twitter:description" content="Site oficial de Alexandre Couto, atleta de natação adaptada, internacional português e estudante de engenharia aeroespacial, rumo a Los Angeles 2028.">
   <meta name="twitter:image" content="https://alexcouto2009.github.io/site/og-image.jpg">
 
-
+  <link rel="preload" as="image" href="idm1.JPG">
   <link rel="stylesheet" href="home-novo2.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
   <script type="application/ld+json">
   {
@@ -38,6 +37,7 @@
     "description": "Atleta de natação adaptada, internacional português e estudante de Engenharia Aeroespacial no Instituto Superior Técnico.",
     "nationality": "PT",
     "alumniOf": { "@type": "CollegeOrUniversity", "name": "Instituto Superior Técnico" },
+    "memberOf": { "@type": "SportsTeam", "name": "Clube Fluvial Portuense", "sport": "Natação adaptada" },
     "sameAs": [
       "https://www.linkedin.com/in/alexandre-couto-2a57601a1/",
       "https://www.instagram.com/couto.por/"
@@ -50,10 +50,10 @@
 
 <header>
   <div class="container">
-    <nav>
+    <nav aria-label="Navegação principal">
       <ul>
-        <li><a class="active" href="index.html">Início</a></li>
-       <li><a href="sobre.html">Sobre</a></li>
+        <li><a class="active" href="index.html" aria-current="page">Início</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
         <li><a href="palmares.html">Palmarés</a></li>
         <li><a href="equipa.html">Equipa</a></li>
         <li><a href="galeria.html">Fotos</a></li>
@@ -74,18 +74,19 @@
     <div class="hero-grid-overlay"></div>
 
     <div class="container hero-content">
-      <p class="kicker">Natação Adaptada · Portugal · Engenharia Aeroespacial</p>
+      <p class="kicker">Natação Adaptada · Engenharia Aeroespacial · Rumo a LA 2028</p>
 
       <h1>Alexandre <span>Couto</span></h1>
 
       <p class="hero-subtitle">
-        Atleta de natação adaptada, internacional português e estudante de Engenharia Aeroespacial.
-        Um percurso construído com superação, dedicação e ambição.
+        Atleta de natação adaptada do Clube Fluvial Portuense, internacional português e estudante de Engenharia Aeroespacial.
+        Um percurso construído com superação, dedicação e ambição, com os olhos postos em Los Angeles 2028.
       </p>
 
       <div class="hero-actions">
         <a class="btn btn-primary" href="palmares.html">Ver palmarés</a>
         <a class="btn btn-glass" href="parcerias.html">Apoia este percurso</a>
+        <a class="btn btn-glass" href="media-kit-alexandre-couto-2026-2028.pdf" target="_blank" rel="noopener">Media kit (PDF)</a>
       </div>
 
       <div class="hero-stats">
@@ -111,7 +112,7 @@
       <div class="identity-grid">
 
         <div class="identity-card">
-          <span class="identity-icon">🏊</span>
+          <span class="identity-icon" aria-hidden="true">🏊</span>
           <h2>Na água</h2>
           <p>
             A natação adaptada é o espaço onde transformo esforço em evolução,
@@ -120,7 +121,7 @@
         </div>
 
         <div class="identity-card featured">
-          <span class="identity-icon">🚀</span>
+          <span class="identity-icon" aria-hidden="true">🚀</span>
           <h2>Na engenharia</h2>
           <p>
             A Engenharia Aeroespacial traz a precisão, o detalhe e a procura constante por desempenho.
@@ -129,10 +130,11 @@
         </div>
 
         <div class="identity-card">
-          <span class="identity-icon">🔥</span>
+          <span class="identity-icon" aria-hidden="true">🔥</span>
           <h2>No percurso</h2>
           <p>
-            O objetivo é continuar a evoluir, competir e mostrar que os limites também se treinam. 
+            O objetivo é continuar a evoluir, competir e mostrar que os limites também se treinam.
+            O próximo grande alvo: Los Angeles 2028.
           </p>
         </div>
 
@@ -151,7 +153,7 @@
       <div class="featured-grid">
 
         <article class="featured-card large">
-          <img loading="lazy" decoding="async" src="idm1.JPG" alt="IDM 2026 - Berlim">
+          <img decoding="async" src="idm1.JPG" alt="Alexandre Couto no IDM 2026, em Berlim">
           <div class="featured-overlay">
             <span class="tag international">Internacional</span>
             <h3>IDM 2026 · Berlim</h3>
@@ -160,7 +162,7 @@
         </article>
 
         <article class="featured-card">
-          <img loading="lazy" decoding="async" src="gala26.JPG" alt="Atleta do Ano 2025">
+          <img loading="lazy" decoding="async" src="gala26.JPG" alt="Alexandre Couto na gala Atleta do Ano 2025">
           <div class="featured-overlay">
             <span class="tag gold">Reconhecimento</span>
             <h3>Atleta do Ano 2025</h3>
@@ -169,10 +171,10 @@
         </article>
 
         <article class="featured-card">
-          <img loading="lazy" decoding="async" src="porto_26.jpg" alt="Troféu Cidade do Porto 2026">
+          <img loading="lazy" decoding="async" src="porto_26.jpg" alt="Alexandre Couto no Troféu Cidade do Porto 2026">
           <div class="featured-overlay">
             <span class="tag gold">Destaque</span>
-            <h3>Troféu Cidade do Porto</h3>
+            <h3>Troféu Cidade do Porto 2026</h3>
             <p>Melhor nadador S1-S10</p>
           </div>
         </article>
@@ -208,12 +210,12 @@
 
       <div class="brands-grid">
 
-         <a href="https://www.ordemdosengenheiros.pt/PIJE/pt/" target="_blank" rel="noopener noreferrer" class="brand-logo">
+        <a href="https://www.ordemdosengenheiros.pt/PIJE/pt/" target="_blank" rel="noopener noreferrer" class="brand-logo">
           <img loading="lazy" decoding="async" src="ordem.png" alt="Ordem dos Engenheiros Região Sul">
         </a>
 
         <a href="https://www.cm-stirso.pt" target="_blank" rel="noopener noreferrer" class="brand-logo">
-          <img loading="lazy" decoding="async" src="sts_desporto.jpg" alt="Camâra Municipal Santo Tirso">
+          <img loading="lazy" decoding="async" src="sts_desporto.jpg" alt="Câmara Municipal de Santo Tirso">
         </a>
 
         <a href="https://www.instagram.com/jomaviseu/" target="_blank" rel="noopener noreferrer" class="brand-logo">
@@ -236,12 +238,14 @@
     <div class="container">
       <h2>Queres acompanhar ou apoiar este percurso?</h2>
       <p>
-       Queres saber um pouco mais deste percurso? Não hesites em contactar!
+        Para parcerias, imprensa ou convites para eventos, fala comigo diretamente.
+        O media kit reúne o projeto desportivo até Los Angeles 2028.
       </p>
 
       <div class="cta-actions">
         <a href="contacto.html" class="btn btn-primary">Contactar</a>
-        <a href="sobre.html" class="btn btn-outline-dark">Conhecer história</a>
+        <a href="media-kit-alexandre-couto-2026-2028.pdf" target="_blank" rel="noopener" class="btn btn-outline-dark">Descarregar media kit</a>
+        <a href="https://www.instagram.com/couto.por/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">Seguir @couto.por</a>
       </div>
     </div>
   </section>
